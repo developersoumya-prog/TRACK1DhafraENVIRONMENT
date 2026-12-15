@@ -1,0 +1,408 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dhafra Environmental Sentinel</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%23174b3b%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e6c27a%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%2025h27l-3%2021a7%207%200%200%201-7%206h-7a7%207%200%200%201-7-6z%22%2F%3E%3Cpath%20d%3D%22M45%2029h5a6%206%200%200%201%200%2012h-8%22%2F%3E%3Cpath%20d%3D%22M18%2028%208%2023q-3-2%200-4l10%203%22%2F%3E%3Cpath%20d%3D%22M24%2021q8-8%2016%200%22%2F%3E%3Cpath%20d%3D%22M30%2013q3-5%206%200%22%2F%3E%3Cpath%20d%3D%22M23%2055h25%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+
+<style>
+:root{--palm:#174b3b;--palm2:#28664d;--date:#a66b35;--sand:#f2e6cf;--cream:#fbf8f0;--ink:#26382f;--muted:#6d786f;--line:#e5dccb;--gold:#d8b36b;--sea:#e2ece5}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#f2e8d5 0,#fbf9f3 360px,#f5f7f2 100%);color:var(--ink);font:15px Arial,sans-serif}
+header{position:relative;overflow:hidden;background:linear-gradient(112deg,#123c32 0%,#205b43 65%,#80613d 145%);color:#fff;padding:22px max(18px,calc((100% - 1100px)/2)) 20px;border-bottom:4px solid var(--gold)}
+header:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 22px,#ffffff08 22px 24px);pointer-events:none}
+header:after{content:"";position:absolute;right:4%;top:-105px;width:310px;height:310px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 22px #ffffff09,0 0 0 44px #ffffff07,0 0 0 66px #ffffff05;pointer-events:none}
+.brandline{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.brandmark{width:50px;height:50px;flex:0 0 50px;border:1px solid #e8c27a99;border-radius:14px;background:#ffffff10;display:grid;place-items:center}
+.brandmark svg{width:37px;height:37px}
+.brand-kicker{font-size:10px;letter-spacing:2px;color:#ead6ad;text-transform:uppercase}
+h1{margin:4px 0 5px;font-size:27px;letter-spacing:.1px}
+.tagline{color:#f1e6d1;font-size:14px}
+.landscape-line{margin-top:12px;color:#e7d5b5;font-size:12px;letter-spacing:.4px;position:relative;z-index:1}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;position:relative;z-index:1}
+button{cursor:pointer;border:0;border-radius:8px;padding:10px 13px;background:var(--palm2);color:white;font-weight:600}
+nav button{background:#ffffff16;border:1px solid #ffffff55}
+nav button.active{background:#f5e8cd;color:#214b3b;border-color:#f5e8cd}
+main{max-width:1100px;margin:22px auto;padding:0 16px}
+.notice{padding:13px;background:#fff4dc;border:1px solid #e7d2a4;border-left:4px solid var(--date);border-radius:9px;color:#725322;font-size:13px;line-height:1.5;margin-bottom:16px}
+.stats,.modules{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card,.panel,.module{background:#fffefa;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 4px 14px #5843230a}
+.card{border-top:3px solid var(--gold)}
+.card strong{display:block;font-size:27px;margin-top:7px;color:var(--palm)}
+.muted{color:var(--muted);font-size:13px}
+.layout{display:grid;grid-template-columns:1fr 1.2fr;gap:14px;margin-top:14px}
+.modules{grid-template-columns:repeat(2,1fr)}
+h2{font-size:18px;margin:0 0 13px;color:var(--palm)}
+h3{font-size:15px;margin:0 0 8px;color:#76512d}
+.module{background:linear-gradient(145deg,#fffefa,#f8f3e8);border-color:#e9dfcc}
+.module p,.small{font-size:13px;line-height:1.5;color:var(--muted)}
+label{display:block;font-size:13px;font-weight:bold;margin:11px 0 5px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #d9d2c2;border-radius:8px;font:inherit;background:#fffefa;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid #b8cda9;border-color:var(--palm2)}
+textarea{min-height:75px}
+.item{padding:12px 0;border-top:1px solid #eee7d9}
+.pill{display:inline-block;border-radius:20px;background:#f5e7cf;color:#815a19;padding:5px 9px;font-size:11px}
+.green{background:#e5efe5;color:#276044}
+.hidden{display:none}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.filters button{background:#eee8da;color:#4b604f}
+.filters button.active{background:var(--palm);color:white}
+.bars{height:9px;background:#eee9dd;border-radius:10px;margin:6px 0 13px;overflow:hidden}
+.bars span{display:block;height:100%;background:linear-gradient(90deg,#a9773e,#477b55)}
+.map{min-height:150px;background:linear-gradient(135deg,#e9efdf,#e1ebe5);border:1px dashed #a9b7a2;border-radius:9px;display:grid;place-items:center;text-align:center;color:#607166;padding:15px}
+footer{text-align:center;color:#78857e;font-size:12px;padding:22px 12px}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.modules{grid-template-columns:1fr}h1{font-size:22px}}
+</style>
+
+<style>
+/* Project Blueprint — editorial layout */
+.blueprint-hero{padding:27px 30px 25px;border-radius:16px;background:linear-gradient(115deg,#173f34,#2d654b 70%,#8a6942);color:#fff;position:relative;overflow:hidden;margin-bottom:15px}
+.blueprint-hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff25;border-radius:50%;right:-65px;top:-145px;box-shadow:0 0 0 24px #ffffff0b,0 0 0 48px #ffffff08,0 0 0 72px #ffffff06}
+.bp-kicker,.bp-label{font-size:9px;letter-spacing:1.8px;font-weight:700;color:#b58a54}
+.blueprint-hero .bp-kicker{color:#ead7b5}
+.blueprint-hero h2{font:700 32px Georgia,serif;color:#fff;margin:8px 0}
+.bp-lead{font-size:13px;color:#e8eee6;max-width:650px;margin:0}
+.bp-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.bp-tags span{font-size:10px;letter-spacing:.5px;padding:6px 10px;border:1px solid #ffffff45;border-radius:30px;color:#f4ead7;background:#ffffff0b}
+.bp-intro-grid,.bp-two-col{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:24px}
+.bp-card{background:#fffefa;border:1px solid #e8dfcf;border-radius:13px;padding:18px;box-shadow:0 5px 17px #30442f08}
+.bp-card h3,.bp-section-head h3,.bp-risk-panel h3{font:600 19px Georgia,serif;color:#1d4938;margin:7px 0 9px}
+.bp-card p,.bp-scope p,.bp-module p,.bp-risk-grid p,.bp-people-grid p,.bp-flow p,.bp-guard-grid p{font-size:11px;line-height:1.75;color:#718078;margin:0}
+.bp-purpose{background:linear-gradient(140deg,#f5f0e4,#e8efe7)}
+.bp-section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:26px 1px 12px}
+.bp-section-head h3{margin:4px 0 0}
+.bp-section-head>p{font-size:10px;color:#859087;margin:0 0 3px;text-align:right}
+.bp-module-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.bp-module{background:#fffefa;border:1px solid #e8dfcf;border-radius:11px;padding:14px 12px;min-height:180px}
+.bp-module>span{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#e9efe6;color:#34664c;font-size:10px;font-weight:700}
+.bp-module h4,.bp-scope h4{font-size:12px;color:#2d4d3b;margin:12px 0 6px}
+.bp-scope-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.bp-scope{background:#fdfbf5;border:1px solid #e9e1d2;border-radius:11px;padding:15px}
+.bp-scope-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#e8efe7;color:#34674d;font-size:20px}
+.bp-scope:nth-child(2) .bp-scope-icon{background:#f4ead8;color:#9a7046}
+.bp-scope:nth-child(3) .bp-scope-icon{background:#e8efeb;color:#537e70}
+.bp-scope:nth-child(4) .bp-scope-icon{background:#f1e9de;color:#8b6944}
+.bp-risk-panel{margin-top:16px;padding:19px;border-radius:13px;background:#f0eee4;border:1px solid #e2dac8}
+.bp-risk-panel h3{margin-top:6px}
+.bp-note{font-size:10px;line-height:1.65;color:#788078;margin:0 0 14px}
+.bp-risk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.bp-risk-grid>div{padding:12px;background:#fffefa;border:1px solid #e7e0d3;border-radius:9px}
+.bp-risk-grid b,.bp-people-grid b,.bp-guard-grid b{font-size:11px;color:#385641;display:block;margin-bottom:4px}
+.bp-people-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.bp-people-grid>div,.bp-guard-grid>div{padding:14px;background:#fffefa;border:1px solid #e8dfcf;border-radius:10px}
+.bp-flow{display:flex;align-items:stretch;gap:8px}
+.bp-flow>div{flex:1;background:#f9f6ed;border:1px solid #e8dfcf;border-radius:10px;padding:13px}
+.bp-flow>div>span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#1e503d;color:white;font-size:10px;font-weight:bold;margin-bottom:8px}
+.bp-flow b{display:block;font-size:11px;color:#34523f;margin-bottom:4px}
+.bp-flow>i{align-self:center;color:#ad8751;font-style:normal;font-size:18px}
+.bp-tech{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #eee8dc;font-size:10px}
+.bp-tech span{color:#849087}.bp-tech b{color:#3d5b47;text-align:right}
+.bp-status-list{list-style:none;padding:0;margin:4px 0 10px}
+.bp-status-list li{display:flex;align-items:flex-start;gap:9px;padding:7px 0;border-bottom:1px solid #f0ece4}
+.bp-status-list b{display:block;font-size:10px;color:#405846}
+.bp-status-list small{display:block;font-size:9px;color:#849087;line-height:1.5;margin-top:2px}
+.status-dot{display:inline-block;width:8px;height:8px;flex:0 0 8px;border-radius:50%;margin-top:4px}
+.status-dot.demo{background:#56845c}.status-dot.planned{background:#c49a53}.status-dot.excluded{background:#a5aaa3}
+.bp-legend{display:flex;flex-wrap:wrap;gap:11px;font-size:8px;color:#849087}
+.bp-legend .status-dot{width:6px;height:6px;vertical-align:middle;margin:0 3px 0 0}
+.bp-guard-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.bp-bottom{margin-top:18px}
+.bp-disclaimer{padding:14px 16px;background:#f7f0df;border:1px solid #e7d7b7;border-left:3px solid #ae8148;border-radius:10px;color:#765b35;font-size:10px;line-height:1.7;margin-top:14px}
+@media(max-width:850px){.bp-module-grid{grid-template-columns:repeat(2,1fr)}.bp-scope-grid,.bp-people-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.bp-intro-grid,.bp-two-col{grid-template-columns:1fr}.bp-risk-grid,.bp-guard-grid{grid-template-columns:1fr 1fr}.bp-flow{display:grid;grid-template-columns:1fr 1fr}.bp-flow>i{display:none}.bp-section-head{align-items:flex-start;flex-direction:column}.bp-section-head>p{text-align:left}.blueprint-hero{padding:22px}.bp-module-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.bp-risk-grid,.bp-guard-grid,.bp-people-grid,.bp-scope-grid,.bp-module-grid{grid-template-columns:1fr}.bp-flow{grid-template-columns:1fr}}
+</style>
+
+
+<style>
+/* V5 — Al Dhafra environmental intelligence visual system */
+:root{
+ --forest:#123d32;--forest2:#1d5946;--leaf:#66845d;--teal:#397b78;
+ --sandstone:#c99b61;--sun:#e8c987;--paper:#f8f6ef;--white:#fffefa;
+ --ink:#24372f;--muted:#6c7b72;--hair:#e4e0d3;
+}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:#f3f3ec;color:var(--ink)}
+header{
+ padding:25px max(20px,calc((100% - 1160px)/2)) 17px;
+ background:linear-gradient(118deg,#102f2a 0%,#174b3d 52%,#286b61 100%);
+ border-bottom:0;box-shadow:0 8px 30px #183a3020
+}
+header:before{background:repeating-linear-gradient(45deg,transparent 0 30px,#ffffff08 30px 31px),radial-gradient(ellipse at 90% 0%,#d4b27322,transparent 38%)}
+header:after{right:8%;top:-145px;width:390px;height:390px;border-color:#e8d4ad20;box-shadow:0 0 0 28px #ffffff08,0 0 0 56px #ffffff06,0 0 0 84px #ffffff04}
+header>div:first-child{font-size:9px!important;letter-spacing:2.4px!important;color:#d8c49b}
+.brandline{margin-top:12px;gap:15px}
+.brandmark{width:58px;height:58px;flex-basis:58px;border-radius:18px;background:linear-gradient(145deg,#ffffff1c,#ffffff08);border-color:#d9bb7b88;box-shadow:inset 0 1px #ffffff22,0 8px 20px #061b162b}
+.brandmark svg{width:42px;height:42px}
+.brand-kicker{font-size:9px;letter-spacing:2.6px;color:#d9c69e}
+h1{font:600 clamp(23px,3vw,34px)/1.1 Georgia,serif;letter-spacing:.1px;margin:6px 0}
+header .brandline+div{font-size:13px;color:#e0e9df;letter-spacing:.2px;margin:7px 0 0 73px}
+nav{margin-top:21px;gap:6px}
+nav button{font-size:11px;letter-spacing:.1px;padding:9px 12px;border-radius:7px;background:#ffffff0b;border-color:#ffffff2b;color:#f2f3e9}
+nav button:hover{background:#ffffff20}
+nav button.active{background:#e8d7b4;color:#173f34;border-color:#e8d7b4}
+.landscape-line{font-size:10px;letter-spacing:1.1px;text-transform:uppercase;color:#c9d9c8;margin:14px 0 0 2px}
+main{max-width:1160px;margin:25px auto 0;padding:0 20px}
+.notice{border:1px solid #e4d6b7;border-left:4px solid #b58a4e;background:#fffaf0;color:#725b35;border-radius:8px;padding:11px 15px;font-size:11px;box-shadow:0 3px 12px #3a35200a}
+.environment-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.05fr .95fr;min-height:270px;margin:15px 0 20px;border-radius:17px;background:linear-gradient(110deg,#173f34 0%,#245d4b 57%,#386e67 100%);box-shadow:0 14px 32px #183c3020}
+.environment-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#143c32 0%,#143c321c 72%),repeating-linear-gradient(135deg,transparent 0 34px,#ffffff07 34px 35px);pointer-events:none}
+.hero-copy{position:relative;z-index:2;padding:31px 12px 28px 32px;align-self:center}
+.hero-eyebrow{font-size:9px;letter-spacing:2.2px;color:#d9c393;text-transform:uppercase;font-weight:700}
+.hero-copy h2{font:500 clamp(25px,3.4vw,39px)/1.12 Georgia,serif;color:#fff;margin:12px 0 10px;max-width:500px}
+.hero-copy p{font-size:12px;line-height:1.8;color:#dce8dc;max-width:440px;margin:0}
+.hero-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:19px}
+.hero-chips span{font-size:9px;color:#f0e8d7;border:1px solid #ffffff38;background:#ffffff0b;padding:7px 10px;border-radius:30px}
+.hero-art{position:relative;min-height:240px;display:flex;align-items:stretch;justify-content:center}
+.hero-art svg{width:100%;height:100%;min-height:250px;position:absolute;inset:0}
+.hero-stamp{position:absolute;right:20px;top:18px;border:1px solid #e9d8b077;border-radius:50%;width:76px;height:76px;display:grid;place-content:center;text-align:center;color:#ead8b3;font:10px Georgia,serif;line-height:1.3;background:#153f344c;transform:rotate(8deg)}
+.hero-stamp b{font-size:17px;font-weight:500}
+.section-intro{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:22px 2px 12px}
+.section-intro h2{font:500 22px Georgia,serif;margin:3px 0;color:#1b4939}
+.section-intro p{font-size:10px;color:#829087;margin:0;text-align:right}
+.eyebrow{font-size:9px;letter-spacing:1.8px;text-transform:uppercase;color:#a27b48;font-weight:700}
+.stats{gap:11px}
+.card,.panel,.module{border:1px solid #e4e2d7;border-radius:12px;background:#fffefa;box-shadow:0 5px 18px #253c3008}
+.card{padding:17px 17px 15px;border-top:0;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#c8a36b,#5c8a6d)}
+.card .muted{font-size:10px;text-transform:uppercase;letter-spacing:.8px}
+.card strong{font:500 30px Georgia,serif;color:#1c5542;margin-top:10px}
+.layout{gap:13px;margin-top:13px}
+.panel{padding:20px}
+.panel h2{font:500 20px Georgia,serif;color:#1b4a39;margin-bottom:14px}
+.modules{gap:9px}
+.module{padding:14px;background:linear-gradient(145deg,#fffefa,#f7f7ef);border-radius:9px;box-shadow:none}
+.module h3{font:600 13px Georgia,serif;color:#315c47}
+.module p,.small{font-size:11px;line-height:1.7;color:#77847b}
+.item{padding:12px 0;border-color:#ece9df}
+.item b{font-size:12px;color:#315744}
+button{background:#205b47;border-radius:7px;font-size:11px;letter-spacing:.1px;padding:10px 14px}
+button:hover{filter:brightness(1.08)}
+input,select,textarea{border-color:#dcded3;background:#fff}
+label{font-size:11px;color:#3e5849;letter-spacing:.1px}
+.pill{font-size:9px;letter-spacing:.7px}
+.map{background:linear-gradient(135deg,#e7eee2,#e4efeb);border:1px solid #cbd9cb}
+.bars{height:8px;background:#edf0e9}
+.bars span{background:linear-gradient(90deg,#b88b50,#477e65)}
+footer{font-size:10px;letter-spacing:.2px}
+.blueprint-hero{border-radius:14px;background:linear-gradient(112deg,#123d32,#286653 68%,#477a70);padding:30px 32px}
+.blueprint-hero h2{font:500 34px Georgia,serif}
+.bp-card,.bp-module,.bp-scope,.bp-risk-grid>div,.bp-people-grid>div,.bp-guard-grid>div{box-shadow:0 4px 15px #233d3008}
+.bp-card{padding:20px;border-radius:12px}
+.bp-card h3,.bp-section-head h3,.bp-risk-panel h3{font:500 20px Georgia,serif}
+.bp-module{border-radius:10px;min-height:190px}
+.bp-module h4,.bp-scope h4{font:600 13px Georgia,serif}
+.bp-module p,.bp-scope p,.bp-risk-grid p,.bp-people-grid p,.bp-flow p,.bp-guard-grid p,.bp-card p{font-size:11px;line-height:1.7}
+.bp-risk-panel{background:#f1f2e9;border-radius:12px}
+.bp-flow>div{border-radius:9px}
+@media(max-width:760px){
+ header{padding:20px 17px 15px}
+ header .brandline+div{margin-left:0}
+ main{padding:0 13px;margin-top:16px}
+ .environment-hero{grid-template-columns:1fr}
+ .hero-copy{padding:25px 23px 8px}
+ .hero-art{min-height:170px}
+ .hero-art svg{min-height:180px}
+ .hero-stamp{width:62px;height:62px;right:13px;top:9px}
+ .section-intro{align-items:start;flex-direction:column}
+ .section-intro p{text-align:left}
+ .bp-module-grid{grid-template-columns:repeat(2,1fr)}
+ .bp-scope-grid{grid-template-columns:repeat(2,1fr)}
+ .bp-risk-grid,.bp-people-grid,.bp-guard-grid{grid-template-columns:1fr 1fr}
+ .bp-flow{display:grid;grid-template-columns:1fr 1fr}
+ .bp-flow>i{display:none}
+ .bp-intro-grid,.bp-two-col{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .bp-risk-grid,.bp-people-grid,.bp-guard-grid{grid-template-columns:1fr}
+ .bp-module-grid{grid-template-columns:1fr 1fr}
+ .bp-section-head{display:block}
+ .bp-section-head>p{text-align:left;margin-top:6px}
+ nav button{padding:8px 9px;font-size:10px}
+}
+</style>
+
+</head><body>
+<header><div style="font-size:12px;letter-spacing:1.4px">TATWEER HACKATHON · TRACK 1: ENVIRONMENT</div><div class="brandline"><div class="brandmark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g fill="none" stroke="#e6c27a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 25h27l-3 21a7 7 0 0 1-7 6h-7a7 7 0 0 1-7-6z"/><path d="M45 29h5a6 6 0 0 1 0 12h-8"/><path d="M18 28 8 23q-3-2 0-4l10 3"/><path d="M24 21q8-8 16 0"/><path d="M30 13q3-5 6 0"/><path d="M23 55h25"/></g></svg></div><div><div class="brand-kicker">Al Dhafra · Abu Dhabi</div><h1>Dhafra Environmental Sentinel</h1></div></div><div>An AI-assisted environmental intelligence and response platform for Al Dhafra</div>
+<nav><button class="active" data-tab="overview">Overview</button><button data-tab="submit">Submit observation</button><button data-tab="response">Response dashboard</button><button data-tab="insights">Environmental insights</button><button data-tab="blueprint">Project blueprint</button><button data-tab="personnel">Authorised personnel</button></nav><div class="landscape-line">Date palms · desert farms · coastline · responsible energy</div></header>
+<main><div class="notice"><b>Demonstration prototype only.</b> All sample records and statistics are fictional. This system does not detect or verify incidents, contact authorities or replace official channels. Do not enter restricted sites or photograph sensitive infrastructure. Photos and precise locations require permission and access controls.</div>
+
+<div class="environment-hero">
+ <div class="hero-copy">
+  <div class="hero-eyebrow">Environmental intelligence · Al Dhafra</div>
+  <h2>Protecting the balance between land, water and life.</h2>
+  <p>A locally focused way to organise environmental observations, support responsible review and track follow-up — across the coast, desert, farms and industrial environment.</p>
+  <div class="hero-chips"><span>Coastal ecosystems</span><span>Desert habitats</span><span>Farms &amp; water</span><span>Responsible energy</span></div>
+ </div>
+ <div class="hero-art" aria-label="Illustration of Al Dhafra's desert, date palms, farm and coastline">
+  <svg viewBox="0 0 620 300" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">
+   <defs>
+    <linearGradient id="sky5" x2="0" y2="1"><stop stop-color="#8eb3a0"/><stop offset="1" stop-color="#e2c99a"/></linearGradient>
+    <linearGradient id="sea5" x2="0" y2="1"><stop stop-color="#6caaa0"/><stop offset="1" stop-color="#245f62"/></linearGradient>
+    <linearGradient id="dune5" x2="0" y2="1"><stop stop-color="#d9b77c"/><stop offset="1" stop-color="#a9794d"/></linearGradient>
+   </defs>
+   <circle cx="474" cy="67" r="27" fill="#f1dba9" opacity=".8"/>
+   <path d="M0 145 Q100 75 205 135 T420 120 T620 108 V300 H0Z" fill="url(#sky5)" opacity=".58"/>
+   <path d="M0 205 Q120 148 240 196 T470 170 T620 183 V300 H0Z" fill="url(#dune5)"/>
+   <path d="M0 244 Q120 213 230 238 T430 220 T620 231 V300 H0Z" fill="#b98b59"/>
+   <path d="M0 257 Q120 242 235 252 T420 244 T620 249 V300 H0Z" fill="url(#sea5)"/>
+   <path d="M0 269 Q130 253 250 266 T470 259 T620 266" fill="none" stroke="#c7e0d2" stroke-width="2" opacity=".6"/>
+   <path d="M0 285 Q120 274 240 283 T470 276 T620 283" fill="none" stroke="#d5e9db" stroke-width="1.5" opacity=".45"/>
+   <g fill="none" stroke="#24503d" stroke-linecap="round">
+    <path d="M140 235 Q143 180 139 131" stroke-width="8"/>
+    <path d="M139 140 Q91 99 64 120 M139 140 Q111 84 113 72 M139 140 Q149 82 181 77 M139 140 Q194 105 213 121 M139 140 Q151 118 158 92" stroke-width="6"/>
+    <path d="M139 140 Q92 99 64 120 M139 140 Q111 84 113 72 M139 140 Q149 82 181 77 M139 140 Q194 105 213 121 M139 140 Q151 118 158 92" stroke="#7d9a67" stroke-width="3"/>
+    <path d="M510 222 Q511 177 508 143" stroke-width="7"/>
+    <path d="M508 150 Q467 117 444 134 M508 150 Q481 104 483 91 M508 150 Q528 102 557 103 M508 150 Q557 122 576 139 M508 150 Q516 126 526 107" stroke-width="5"/>
+   </g>
+   <g fill="#426c4c"><path d="M64 120q-28-17-41-3 20 0 41 3M113 72q-8-30 4-40 4 20-4 40M181 77q21-24 37-15-17 10-37 15M213 121q27-10 38 4-20 2-38-4M158 92q8-27 24-32-9 18-24 32"/></g>
+   <g fill="#71906a"><path d="M444 134q-26-17-38-4 18 0 38 4M483 91q-7-24 4-33 3 17-4 33M557 103q20-18 33-10-14 9-33 10M576 139q22-8 32 4-17 1-32-4M526 107q8-22 21-26-8 15-21 26"/></g>
+   <g fill="#e7d4ad" opacity=".75"><path d="M278 205h82v30h-82z"/><path d="M270 205l49-27 49 27z"/></g>
+   <g fill="#8a6746"><path d="M291 211h13v24h-13zM333 211h13v24h-13z"/></g>
+   <path d="M0 248 Q120 229 230 244" stroke="#ead7b3" stroke-width="2" fill="none" opacity=".55"/>
+  </svg>
+  <div class="hero-stamp"><b>01</b>AL DHAFRA<br>ENVIRONMENT</div>
+ </div>
+</div>
+<div class="section-intro"><div><div class="eyebrow">A connected environmental picture</div><h2>Overview at a glance</h2></div><p>Illustrative demo data · not live monitoring</p></div>
+
+<section id="overview"><div class="stats"><div class="card"><span class="muted">Observations</span><strong id="total">12</strong></div><div class="card"><span class="muted">Awaiting review</span><strong id="pending">5</strong></div><div class="card"><span class="muted">Action required</span><strong>4</strong></div><div class="card"><span class="muted">Resolved (demo)</span><strong>3</strong></div></div>
+<div class="section-intro"><div><div class="eyebrow">The operating model</div><h2>Five connected modules</h2></div><p>From first observation to verified follow-up</p></div><div class="layout"><div class="panel"><h2>Five connected modules</h2><div class="modules">
+<div class="module"><h3>01 · Environmental reporting</h3><p>Record suspected pollution, unusual water conditions, waste and habitat concerns.</p></div>
+<div class="module"><h3>02 · Location intelligence</h3><p>View observations by approved, non-sensitive area and category.</p></div>
+<div class="module"><h3>03 · AI-assisted assessment</h3><p>Proposed category and summary assistance, always checked by a human.</p></div>
+<div class="module"><h3>04 · Response & follow-up</h3><p>Review, assign, update status and record follow-up evidence.</p></div>
+<div class="module"><h3>05 · Environmental insights</h3><p>Summarise observations by category, area and status.</p></div></div></div>
+<div class="panel"><h2>From observation to action</h2><div class="item"><b>1. Observe & submit</b><p class="small">A permitted observer records a category, description and approximate area.</p></div><div class="item"><b>2. Review & assess</b><p class="small">A reviewer checks the information; AI suggestions are advisory only.</p></div><div class="item"><b>3. Assign & respond</b><p class="small">An authorised team records follow-up through approved procedures.</p></div><div class="item"><b>4. Record outcome</b><p class="small">The dashboard reflects follow-up and recorded outcomes.</p></div><button onclick="tab('submit')">Try the reporting form</button></div></div></section>
+<section id="submit" class="hidden"><div class="layout"><div class="panel"><h2>Submit an observation</h2><form id="form"><label>Submitter type</label><select id="role"><option>Community / public observer</option><option>Authorised field personnel</option></select><label>Observation category</label><select id="category" required><option value="">Choose</option><option>Suspected oil sheen / leak (authorised pathway)</option><option>Unusual water condition</option><option>Waste / beach cleanliness</option><option>Habitat / mangrove concern</option><option>Wildlife observation / concern</option><option>Farm water / soil salinity concern</option><option>Other environmental observation</option></select><label>Approximate permitted area</label><input id="area" required placeholder="Avoid sensitive infrastructure details"><label>What did you observe?</label><textarea id="desc" required placeholder="Describe what you observed; do not guess the cause."></textarea><label>Suggested review urgency</label><select id="priority"><option>Routine review</option><option>Prompt review requested</option></select><label>Photo (optional)</label><input type="file" accept="image/*"><p class="small">Only submit images you are authorised to take and share. Do not photograph restricted sites or approach hazards. Sensitive industrial concerns must use approved reporting channels.</p><button>Submit demo observation</button></form></div><div class="panel"><h2>Reporting safeguards</h2><div class="item"><b>Permission first</b><p class="small">Observe and photograph only where permitted. A photo is not required.</p></div><div class="item"><b>Privacy by design</b><p class="small">Avoid faces, names, vehicle plates, personal data and sensitive exact locations.</p></div><div class="item"><b>Human verification</b><p class="small">A report is an observation, not proof of contamination.</p></div><div class="item"><b>Safety</b><p class="small">Do not investigate hazards. This is not an emergency reporting service.</p></div></div></div></section>
+<section id="personnel" class="hidden"><div class="layout"><div class="panel"><div class="pill green">RESTRICTED ACCESS · AUTHORISED USERS ONLY</div><h2 style="margin-top:12px">Industrial personnel sign in</h2><p class="small">For personnel whose access has already been approved by their organisation administrator. Public users should return to Submit observation.</p><form id="personnelLogin"><label>Organisation email</label><input id="personnelEmail" type="email" autocomplete="username" required placeholder="name@organisation.ae"><label>Password</label><input id="personnelPassword" type="password" autocomplete="current-password" required placeholder="Enter your password"><button type="submit" style="margin-top:14px">Sign in</button><p id="loginMessage" class="small" role="status" aria-live="polite"></p></form><p class="small">Need access? Contact your organisation's designated system administrator. Access is granted only after identity and role approval.</p></div><div class="panel"><h2>Access and information controls</h2><div class="item"><b>1 · Identity verification</b><p class="small">A real deployment must verify the account through a secure server-side authentication service.</p></div><div class="item"><b>2 · Organisation approval</b><p class="small">An administrator must approve the user's organisation and account. A public registration form cannot grant industrial access.</p></div><div class="item"><b>3 · Role-based permissions</b><p class="small">Only approved roles can view or submit restricted industrial observations. Reviewers receive only the access needed for their duties.</p></div><div class="item"><b>4 · Audit trail</b><p class="small">A production system should record sign-in events and sensitive record access, with appropriate retention and security controls.</p></div><div class="notice" style="margin-top:14px;margin-bottom:0"><b>Prototype limitation:</b> this is a visual demonstration only. No credentials are checked, transmitted or saved. Do not enter a real password. PHP authentication, secure password hashing, sessions, role checks and database records are not connected yet.</div></div></div></section>
+<section id="response" class="hidden"><div class="panel"><h2>Observation & response dashboard</h2><div class="filters"><button class="active" data-filter="All">All</button><button data-filter="New">New</button><button data-filter="Under review">Under review</button><button data-filter="Action required">Action required</button><button data-filter="Resolved">Resolved</button></div><div id="records">
+<div class="item" data-status="New"><b>Unusual water appearance</b> <span class="pill">New</span><p class="small">Coastal sample area · Water condition · Fictional record; no contamination confirmed.</p></div>
+<div class="item" data-status="Under review"><b>Beach waste observation</b> <span class="pill green">Under review</span><p class="small">Public beach sample area · Fictional record awaiting review.</p></div>
+<div class="item" data-status="Action required"><b>Habitat concern</b> <span class="pill">Action required</span><p class="small">Non-sensitive habitat sample area · Fictional record assigned for follow-up.</p></div>
+<div class="item" data-status="Resolved"><b>Campsite litter report</b> <span class="pill green">Resolved</span><p class="small">Public campsite sample area · Fictional record with completion noted.</p></div></div></div><div class="panel" style="margin-top:14px"><h2>Location view</h2><div class="map">Approved area-level map placeholder<br><span class="small">Connect verified, non-sensitive locations in a later implementation.</span></div></div></section>
+<section id="insights" class="hidden"><div class="layout"><div class="panel"><h2>Observations by category (sample)</h2><div class="small">Water condition · 4</div><div class="bars"><span style="width:80%"></span></div><div class="small">Waste / cleanliness · 3</div><div class="bars"><span style="width:60%"></span></div><div class="small">Habitat / wildlife · 3</div><div class="bars"><span style="width:60%"></span></div><div class="small">Other · 2</div><div class="bars"><span style="width:40%"></span></div></div><div class="panel"><h2>Turning data into action</h2><p class="small">A live system could identify recurring concerns, response times and follow-up completion from verified records.</p><p class="small"><b>Do not overclaim:</b> these figures are illustrative. Environmental improvement requires a measured baseline and verified follow-up evidence.</p></div></div></section>
+
+<section id="blueprint" class="hidden">
+  <div class="blueprint-hero">
+    <div class="bp-kicker">TATWEER HACKATHON · EDITION 2 · TRACK 1</div>
+    <h2>Project blueprint</h2>
+    <p class="bp-lead">The vision, design, scope and implementation pathway behind Dhafra Environmental Sentinel.</p>
+    <div class="bp-tags"><span>Al Dhafra · Abu Dhabi</span><span>Environment</span><span>Proposed platform</span></div>
+  </div>
+
+  <div class="bp-intro-grid">
+    <article class="bp-card bp-problem">
+      <div class="bp-label">01 · THE CHALLENGE</div>
+      <h3>Turning environmental observations into coordinated follow-up</h3>
+      <p>Environmental concerns can be difficult to record consistently, route to the right reviewers and track through to an outcome. The project proposes one locally focused workflow for permitted observations across water, coastline, habitats, farms and relevant industrial-environment pathways.</p>
+    </article>
+    <article class="bp-card bp-purpose">
+      <div class="bp-label">02 · OUR APPROACH</div>
+      <h3>One connected environmental picture</h3>
+      <p>Organise observations, support human review, coordinate follow-up and turn verified records into useful area-level insights — with privacy, permissions and safety built into the design.</p>
+    </article>
+  </div>
+
+  <div class="bp-section-head"><div><div class="bp-label">03 · THE PLATFORM</div><h3>Five connected modules</h3></div><p>Designed as one workflow, not five disconnected tools.</p></div>
+  <div class="bp-module-grid">
+    <article class="bp-module"><span>01</span><h4>Environmental reporting</h4><p>Structured observations for unusual water conditions, suspected pollution, waste, habitat and wildlife concerns, and farm water or soil issues. Industrial categories use an authorised pathway only.</p></article>
+    <article class="bp-module"><span>02</span><h4>Location intelligence</h4><p>View observations by approved, non-sensitive area and category. Restrict exact sensitive locations and industrial details to authorised roles.</p></article>
+    <article class="bp-module"><span>03</span><h4>AI-assisted assessment</h4><p>Potentially suggest categories, summarise descriptions and flag missing information. AI remains advisory; people review and decide.</p></article>
+    <article class="bp-module"><span>04</span><h4>Response &amp; follow-up</h4><p>Enable authorised reviewers to triage, assign follow-up, update statuses and record notes or evidence of actions.</p></article>
+    <article class="bp-module"><span>05</span><h4>Environmental insights</h4><p>Summarise verified records by category, approved area and status, and monitor follow-up trends over time.</p></article>
+  </div>
+
+  <div class="bp-section-head"><div><div class="bp-label">04 · AL DHAFRA CONTEXT</div><h3>Environmental scope</h3></div><p>Land, water, biodiversity, farms and responsible energy.</p></div>
+  <div class="bp-scope-grid">
+    <article class="bp-scope"><div class="bp-scope-icon">≈</div><h4>Coast &amp; marine</h4><p>Shoreline waste, unusual water appearance and permitted coastal observations.</p></article>
+    <article class="bp-scope"><div class="bp-scope-icon">♧</div><h4>Desert &amp; habitats</h4><p>Wildlife concerns, habitat pressure and observations from permitted public areas.</p></article>
+    <article class="bp-scope"><div class="bp-scope-icon">❧</div><h4>Farms &amp; water</h4><p>Date-palm and farm context, water use concerns, soil conditions and salinity observations.</p></article>
+    <article class="bp-scope"><div class="bp-scope-icon">⌁</div><h4>Industrial environment</h4><p>A controlled, access-restricted pathway for relevant oil-and-gas environmental concerns.</p></article>
+  </div>
+
+  <div class="bp-risk-panel">
+    <div class="bp-label">05 · OIL &amp; GAS ENVIRONMENTAL RISK PATHWAYS</div>
+    <h3>Included in the design — handled through authorised channels</h3>
+    <p class="bp-note">These are potential risk categories the platform is designed to organise. Their inclusion does not claim that any specific incident has occurred in Al Dhafra.</p>
+    <div class="bp-risk-grid">
+      <div><b>Accidental releases or leaks</b><p>Potential oil or hydrocarbon releases that could affect land, drainage, coastal waters or nearby habitats.</p></div>
+      <div><b>Produced water &amp; wastewater</b><p>Potential risks from inappropriate handling, storage or release of industrial water.</p></div>
+      <div><b>Soil &amp; groundwater</b><p>Potential impacts associated with leaks, spills, storage areas or waste handling.</p></div>
+      <div><b>Air emissions &amp; flaring</b><p>Potential emissions-related concerns requiring specialist monitoring and verified data.</p></div>
+      <div><b>Pipelines, transport &amp; storage</b><p>Potential integrity or transfer-related incidents for responsible operators and authorised responders.</p></div>
+      <div><b>Industrial waste &amp; habitat pressure</b><p>Waste management, land disturbance, noise, light and infrastructure footprint concerns.</p></div>
+    </div>
+  </div>
+
+  <div class="bp-section-head"><div><div class="bp-label">06 · PEOPLE &amp; PERMISSIONS</div><h3>Who the platform is designed to serve</h3></div></div>
+  <div class="bp-people-grid">
+    <div><b>Community members &amp; visitors</b><p>Submit permitted observations from places where they are allowed to be.</p></div>
+    <div><b>Authorised field personnel</b><p>Use organisation-approved procedures and access-controlled workflows.</p></div>
+    <div><b>Environmental reviewers</b><p>Review, triage, assign and track follow-up.</p></div>
+    <div><b>Local stakeholders</b><p>Potential farms, community groups and environmental entities, subject to genuine engagement and permission.</p></div>
+  </div>
+
+  <div class="bp-section-head"><div><div class="bp-label">07 · HOW IT WORKS</div><h3>From observation to recorded outcome</h3></div></div>
+  <div class="bp-flow">
+    <div><span>1</span><b>Observe</b><p>Record a permitted observation without approaching hazards or restricted sites.</p></div>
+    <i>→</i>
+    <div><span>2</span><b>Submit</b><p>Provide a category, description and approximate permitted area.</p></div>
+    <i>→</i>
+    <div><span>3</span><b>Human review</b><p>Authorised reviewers check the information and decide the next step.</p></div>
+    <i>→</i>
+    <div><span>4</span><b>Follow up</b><p>Record assignment, status changes and outcome evidence.</p></div>
+  </div>
+
+  <div class="bp-two-col">
+    <article class="bp-card">
+      <div class="bp-label">08 · PROPOSED TECHNOLOGY</div>
+      <h3>Practical, staged implementation</h3>
+      <div class="bp-tech"><span>Interface</span><b>HTML · CSS · JavaScript · Bootstrap</b></div>
+      <div class="bp-tech"><span>Server</span><b>PHP</b></div>
+      <div class="bp-tech"><span>Database</span><b>MySQL</b></div>
+      <div class="bp-tech"><span>AI assistance</span><b>Optional, subject to safe validation</b></div>
+      <p class="bp-note">A production build would add server-side authentication, role-based permissions, secure storage, audit logs and approved integrations where available.</p>
+    </article>
+    <article class="bp-card">
+      <div class="bp-label">09 · MVP SCOPE &amp; CURRENT DEMO</div>
+      <h3>What this prototype demonstrates</h3>
+      <ul class="bp-status-list">
+        <li><span class="status-dot demo"></span><div><b>Observation form &amp; categories</b><small>Demonstrated with browser-only sample submission.</small></div></li>
+        <li><span class="status-dot demo"></span><div><b>Dashboard &amp; filters</b><small>Demonstrated with illustrative records.</small></div></li>
+        <li><span class="status-dot planned"></span><div><b>Review/status workflow</b><small>Production workflow remains a build target.</small></div></li>
+        <li><span class="status-dot planned"></span><div><b>Area-level map</b><small>Placeholder; requires verified, non-sensitive location data.</small></div></li>
+        <li><span class="status-dot planned"></span><div><b>AI classification / summaries</b><small>Future enhancement; not connected in this demo.</small></div></li>
+        <li><span class="status-dot excluded"></span><div><b>Live sensors / operator systems</b><small>Outside MVP; requires an authorised partner and data access.</small></div></li>
+      </ul>
+      <div class="bp-legend"><span><i class="status-dot demo"></i> Shown in demo</span><span><i class="status-dot planned"></i> Planned / placeholder</span><span><i class="status-dot excluded"></i> Not in MVP</span></div>
+    </article>
+  </div>
+
+  <div class="bp-section-head"><div><div class="bp-label">10 · TRUST BY DESIGN</div><h3>Safety, privacy and responsible use</h3></div></div>
+  <div class="bp-guard-grid">
+    <div><b>Permission first</b><p>Do not enter restricted industrial areas, approach hazards or investigate suspected incidents.</p></div>
+    <div><b>Protect sensitive information</b><p>Do not expose precise sensitive locations, personal data, faces, vehicle plates or confidential operational details in public views.</p></div>
+    <div><b>Authorised industrial pathway</b><p>Sensitive industrial reports and media must use the responsible operator's or relevant authority's approved process.</p></div>
+    <div><b>Human verification</b><p>Reports are unverified observations, not proof of contamination or official incident findings. AI does not make operational decisions.</p></div>
+    <div><b>Clear limits</b><p>This prototype is not an emergency service, inspection tool or replacement for official reporting channels.</p></div>
+    <div><b>Evidence before impact claims</b><p>Do not present fictional records as real incidents or claim environmental improvement without verified baseline and outcome data.</p></div>
+  </div>
+
+  <div class="bp-two-col bp-bottom">
+    <article class="bp-card">
+      <div class="bp-label">11 · DIFFERENTIATION</div>
+      <h3>A locally focused, permission-aware workflow</h3>
+      <p>Environmental reporting and AI categorisation already exist in different forms. The proposed distinction is connecting coastal, water, habitat, community, farm and authorised industrial-environment observations with human review, follow-up and area-level insights in an Al Dhafra-focused design.</p>
+    </article>
+    <article class="bp-card">
+      <div class="bp-label">12 · SUSTAINABILITY &amp; NEXT STEPS</div>
+      <h3>Build, validate and grow responsibly</h3>
+      <p>Next steps include validating an initial use case with users, completing and testing the end-to-end workflow, recording feedback, and comparing the approach with existing solutions. Longer-term operation could involve an authorised environmental entity, community organisation, farm or service provider — only where a genuine partnership is established.</p>
+    </article>
+  </div>
+  <div class="bp-disclaimer"><b>Implementation transparency:</b> This is the project plan integrated into the interactive demo for review. The current prototype uses browser-only demonstration data and is not connected to PHP, MySQL, live maps, an AI service, sensors, operator systems or real reporting channels. Proposed capabilities are labelled as such and should not be interpreted as completed integrations.</div>
+</section>
+
+</main><footer>Early-stage hackathon prototype · Not an official monitoring or emergency system</footer>
+<script>
+function tab(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id))}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('#records [data-status]').forEach(x=>x.classList.toggle('hidden',b.dataset.filter!=='All'&&x.dataset.status!==b.dataset.filter))});
+document.getElementById('personnelLogin').onsubmit=e=>{e.preventDefault();document.getElementById('loginMessage').textContent='Demo only: sign-in is not connected. No credentials were sent or saved. In production, the server will verify the account and approved organisation role before granting access.';document.getElementById('personnelPassword').value=''};
+document.getElementById('form').onsubmit=e=>{e.preventDefault();let c=category.value,a=area.value.trim(),d=desc.value.trim();if(!c||!a||!d)return;let el=document.createElement('div');el.className='item';el.dataset.status='New';let b=document.createElement('b');b.textContent=c+' ';let p=document.createElement('span');p.className='pill';p.textContent='New';let q=document.createElement('p');q.className='small';q.textContent=a+' · '+priority.value+' · '+d+' (demo submission; requires human review)';el.append(b,p,q);records.prepend(el);total.textContent=+total.textContent+1;pending.textContent=+pending.textContent+1;e.target.reset();tab('response')};
+</script></body></html>

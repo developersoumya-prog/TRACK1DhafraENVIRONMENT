@@ -1,0 +1,60 @@
+http://localhost/dhafra-api/index.php
+http://localhost/dhafra-api/admin/index.php
+
+
+
+
+*****************************************************
+What we have now
+Public reporting interface
+
+Visitors can submit environmental reports through the browser.PHP + MySQL backend
+
+Reports are validated and stored in the database.Administrator dashboard
+
+Admin can log in, view reports and update statuses.Audit history
+
+Status changes are recorded in MySQL.
+*******************************************************
+http://localhost/dhafra-api/api/admin/login.php
+
+{
+  "email": "developerinso@gmail.com",
+  "password": "Test@123!"
+}
+from cookies
+PHPSESSID=e40b786abf09059da017708550924bbf; Path=/; HttpOnly;
+==================
+
+Now let's test the most important security rule first: an unauthenticated user must not be able to update a report.
+Test 1: Without admin login
+In Postman, create a new request:
+- Method: PATCH
+- URL: http://localhost/dhafra-api/api/admin/update-report-status.php
+- Body → raw → JSON:
+{
+    "report_id": 1,
+    "status": "under_review"
+}
+Postman's Cookies section and remove the PHPSESSID cookie for localhost temporarily. Don't delete the cookie from your PHP code.
+Expected result
+HTTP 401 Unauthorized
+{
+    "success": false,
+    "message": "Administrator authentication required."
+}
+
+
+This confirms that the API rejects requests without an admin session.
+===============
+What we've successfully tested
+Security / functionality	Result
+Admin login	Passed
+Failed login attempts	Passed
+Login attempt limit	Passed
+PHP session creation	Passed
+Unauthenticated status update	Rejected (401)
+Authenticated status update	Passed
+Database status update	Passed
+Audit log insertion	Passed
+================

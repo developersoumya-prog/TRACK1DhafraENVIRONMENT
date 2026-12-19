@@ -36,14 +36,25 @@ if (strlen($search) > 100) {
 }
 
 // Allowed categories
+
 $allowedCategories = [
+    // Existing categories
     'pollution',
     'waste',
     'wildlife',
     'water',
     'habitat',
-    'other'
+    'other',
+
+    // Oil & Gas environmental categories
+    'accidental_release',
+    'produced_water',
+    'soil_groundwater',
+    'air_emissions',
+    'pipeline_transport',
+    'industrial_waste'
 ];
+
 
 $allowedStatuses = [
     'submitted',

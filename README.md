@@ -11,6 +11,8 @@ Dhafra Environmental Sentinel is a web-based environmental observation reporting
 
 The project explores how technology can help communities report environmental observations and support the systematic review and management of reported concerns affecting Al Dhafra's natural environment.
 
+Demo Video Link:https://drive.google.com/file/d/1CAc5Q68SC9yDzq-7-xW2SZ-5ki1zDNEV/view?usp=sharing
+
 ## 2. The Problem
 
 Al Dhafra is home to diverse ecosystems, including coastlines, marine habitats, native wildlife, water resources, desert environments and oil and gas operations.
